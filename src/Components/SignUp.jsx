@@ -8,9 +8,12 @@ import Swal from "sweetalert2";
 // Validation Schema
 const validationSchema = Yup.object().shape({
   username: Yup.string()
-  .matches(/^[A-Za-z0-9]+$/, "Username must contain only letters and numbers with no spaces")
-  .min(3, "Username must be at least 3 characters")
-  .required("Username is required"),
+    .matches(
+      /^[A-Za-z0-9]+$/,
+      "Username must contain only letters and numbers with no spaces"
+    )
+    .min(3, "Username must be at least 3 characters")
+    .required("Username is required"),
 
   email: Yup.string().email("Invalid email").required("Email is required"),
   password: Yup.string()
@@ -39,24 +42,30 @@ const SignUp = () => {
 
   const onSubmit = async (formData) => {
     try {
-      const response = await fetch("http://localhost:3000/user-signup", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        const result = await fetch("http://localhost:3000/send-otp", {
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_BASE_URL}/user-signup`,
+        {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ email: formData.email }),
-        });
+          body: JSON.stringify(formData),
+        }
+      );
+
+      const data = await response.json();
+
+      if (response.ok) {
+        const result = await fetch(
+          `${import.meta.env.VITE_BACKEND_BASE_URL}/send-otp`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ email: formData.email }),
+          }
+        );
 
         if (result.ok) {
           Swal.fire("Success", "OTP sent to your email", "success");
@@ -173,9 +182,7 @@ const SignUp = () => {
               </label>
             </div>
             {errors.role && (
-              <p className="text-sm text-red-500 mt-1">
-                {errors.role.message}
-              </p>
+              <p className="text-sm text-red-500 mt-1">{errors.role.message}</p>
             )}
           </div>
 

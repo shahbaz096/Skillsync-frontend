@@ -69,7 +69,9 @@ const router = createBrowserRouter([
           </ProtectedRoute>
         ),
         loader: ({ params }) =>
-          fetch(`http://localhost:3000/all-jobs/${params.id}`),
+          fetch(
+            `${import.meta.env.VITE_BACKEND_BASE_URL}/all-jobs/${params.id}`
+          ),
       },
     ],
   },
@@ -98,7 +100,7 @@ export default router;
 //       { path: "/post-job", element: <CreateJob /> },
 //       { path: "/my-job", element: <MyJobs /> },
 //       { path: "/salary", element: <SalaryPage /> },
-//       {path: "edit-job/:id", element:<UpdateJob/>, loader: ({params}) => fetch(`http://localhost:3000/all-jobs/${params.id}`)},
+//       {path: "edit-job/:id", element:<UpdateJob/>, loader: ({params}) => fetch(`${process.env.BASE_URL}/all-jobs/${params.id}`)},
 //       {path: "/login", element: <Login/>},
 //       {path: "/signup", element: <SignUp/>},
 //       {path: "/job/:id", element: <JobDetails/>}

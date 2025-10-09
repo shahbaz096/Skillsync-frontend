@@ -84,7 +84,7 @@ const CreateJob = () => {
     }
 
     data.skills = selectedOption;
-    fetch("http://localhost:3000/post-job", {
+    fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/post-job`, {
       method: "POST",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(data),

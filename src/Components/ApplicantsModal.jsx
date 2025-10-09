@@ -6,7 +6,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 
 const ApplicantsModal = ({ applicants, closeModal }) => {
-  const BASE_URL = "http://localhost:3000";
+  const BASE_URL = import.meta.env.VITE_BACKEND_BASE_URL;
 
   const [selectedApplicant, setSelectedApplicant] = useState(null);
   const [showScheduleModal, setShowScheduleModal] = useState(false);
@@ -151,7 +151,9 @@ const ApplicantsModal = ({ applicants, closeModal }) => {
                   setIsSending(true);
                   try {
                     const res = await fetch(
-                      "http://localhost:3000/api/send-interview",
+                      `${
+                        import.meta.env.VITE_BACKEND_BASE_URL
+                      }/api/send-interview`,
                       {
                         method: "POST",
                         headers: { "Content-Type": "application/json" },

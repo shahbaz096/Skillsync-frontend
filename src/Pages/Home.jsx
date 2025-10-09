@@ -20,7 +20,7 @@ const Home = () => {
 
     const userSkills = user?.skills || []; // example user skills
 
-    fetch("http://localhost:3000/all-jobs")
+    fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/all-jobs`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
         return res.json();

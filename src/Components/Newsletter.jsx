@@ -112,7 +112,9 @@ const Newsletter = () => {
       formData.append("resume", resumeFile);
 
       const response = await fetch(
-        `http://localhost:3000/api/user/resume/${user?.user?._id}`,
+        `${import.meta.env.VITE_BACKEND_BASE_URL}/api/user/resume/${
+          user?.user?._id
+        }`,
         {
           method: "POST",
           body: formData,
@@ -136,49 +138,52 @@ const Newsletter = () => {
   };
 
   return (
-  <div className="mt-20 px-6 py-10 bg-white shadow-xl rounded-lg max-w-xl mx-auto text-center">
-  {/* Icon on Top */}
-  <div className="flex justify-center mb-4">
-    <FaFileUpload className="text-secondary text-5xl" />
-  </div>
+    <div className="mt-20 px-6 py-10 bg-white shadow-xl rounded-lg max-w-xl mx-auto text-center">
+      {/* Icon on Top */}
+      <div className="flex justify-center mb-4">
+        <FaFileUpload className="text-secondary text-5xl" />
+      </div>
 
-  {/* Heading and Text */}
-  <h3 className="text-2xl font-bold text-gray-800 mb-2">Upload Your Resume</h3>
-  <p className="text-gray-600 text-base mb-6">
-    Stand out to employers! Upload your resume so recruiters can reach you directly with the best opportunities.
-  </p>
+      {/* Heading and Text */}
+      <h3 className="text-2xl font-bold text-gray-800 mb-2">
+        Upload Your Resume
+      </h3>
+      <p className="text-gray-600 text-base mb-6">
+        Stand out to employers! Upload your resume so recruiters can reach you
+        directly with the best opportunities.
+      </p>
 
-  {/* Form */}
-  <form onSubmit={handleResumeUpload} className="space-y-5">
-    {/* Styled File Input */}
-    <div className="relative w-full">
-      <label
-        htmlFor="resume-upload"
-        className="cursor-pointer inline-block w-full text-center py-3 px-4 border border-dashed border-secondary rounded-md text-secondary font-medium hover:bg-secondary hover:text-white transition"
-      >
-        Choose Resume File
-      </label>
-      <input
-        id="resume-upload"
-        type="file"
-        accept=".pdf,.docx"
-        onChange={handleResumeChange}
-        className="hidden"
-      />
+      {/* Form */}
+      <form onSubmit={handleResumeUpload} className="space-y-5">
+        {/* Styled File Input */}
+        <div className="relative w-full">
+          <label
+            htmlFor="resume-upload"
+            className="cursor-pointer inline-block w-full text-center py-3 px-4 border border-dashed border-secondary rounded-md text-secondary font-medium hover:bg-secondary hover:text-white transition"
+          >
+            Choose Resume File
+          </label>
+          <input
+            id="resume-upload"
+            type="file"
+            accept=".pdf,.docx"
+            onChange={handleResumeChange}
+            className="hidden"
+          />
+        </div>
+
+        {/* Submit Button */}
+        <input
+          type="submit"
+          value={resumeUploaded ? "Upload Updated Resume" : "Upload Resume"}
+          className="w-full py-3 bg-secondary text-white font-semibold rounded shadow hover:bg-secondary/90 transition"
+        />
+
+        {/* Messages */}
+        {error && <p className="text-red-600 text-sm">{error}</p>}
+        {success && <p className="text-green-600 text-sm">{success}</p>}
+      </form>
     </div>
-
-    {/* Submit Button */}
-    <input
-      type="submit"
-      value={resumeUploaded ? "Upload Updated Resume" : "Upload Resume"}
-      className="w-full py-3 bg-secondary text-white font-semibold rounded shadow hover:bg-secondary/90 transition"
-    />
-
-    {/* Messages */}
-    {error && <p className="text-red-600 text-sm">{error}</p>}
-    {success && <p className="text-green-600 text-sm">{success}</p>}
-  </form>
-</div>
   );
 };
 

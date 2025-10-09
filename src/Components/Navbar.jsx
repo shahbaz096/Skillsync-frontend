@@ -32,8 +32,7 @@ function Navbar() {
   });
   const [cvDownloadLink, setCvDownloadLink] = useState(null);
 
-  const {user: profile, getUser} = useProfile()
-
+  const { user: profile, getUser } = useProfile();
 
   const handleChange = (e) => {
     setProfileData({ ...profileData, [e.target.name]: e.target.value });
@@ -121,16 +120,19 @@ function Navbar() {
     }
 
     try {
-      const response = await fetch("http://localhost:3000/change-password", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          email: user.email,
-          newPassword: newPassword,
-        }),
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_BASE_URL}/change-password`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: user.email,
+            newPassword: newPassword,
+          }),
+        }
+      );
 
       const data = await response.json();
 
@@ -166,13 +168,11 @@ function Navbar() {
   }, [isProfileModalOpen, user]);
 
   // In Navbar.jsx or wherever you're using it
-const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
-
+  const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
 
   // ✅ Show/hide modal handlers
   const showResumeModal = () => setIsResumeModalOpen(true);
   const closeResumeModal = () => setIsResumeModalOpen(false);
-
 
   return (
     <>
@@ -238,7 +238,7 @@ const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
                         onClick={() => {
                           setIsProfileModalOpen(true);
                           setIsProfileOpen(false);
-                          getUser()
+                          getUser();
                         }}
                         className="block w-full text-left px-4 py-2 text-sm text-gray-700 hover:bg-gray-50"
                       >
@@ -376,7 +376,9 @@ const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
         <div className="fixed inset-0 bg-gray-800 bg-opacity-50 flex justify-center items-center z-50">
           <div className="bg-white w-[95%] max-w-2xl p-6 rounded-lg shadow-lg max-h-[90vh] overflow-y-auto">
             <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold text-gray-700">Profile Details</h2>
+              <h2 className="text-xl font-bold text-gray-700">
+                Profile Details
+              </h2>
               <button
                 onClick={() => setIsProfileModalOpen(false)}
                 className="text-gray-500 hover:text-red-600 transition duration-200"
@@ -399,7 +401,9 @@ const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
               </div>
               <div>
                 <p className="text-sm text-gray-500">Role</p>
-                <p className="text-lg font-medium capitalize">{profile?.role}</p>
+                <p className="text-lg font-medium capitalize">
+                  {profile?.role}
+                </p>
               </div>
 
               {/* Resume Preview */}
@@ -419,7 +423,9 @@ const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
                   </div>
                 </div>
               ) : (
-                <p className="text-sm text-gray-400 italic">No resume uploaded yet.</p>
+                <p className="text-sm text-gray-400 italic">
+                  No resume uploaded yet.
+                </p>
               )}
 
               <div>
@@ -443,7 +449,9 @@ const [isResumeModalOpen, setIsResumeModalOpen] = useState(false);
       {/* Resume Modal Rendered Separately */}
       {isResumeModalOpen && (
         <ResumeViewerModal
-          resumeUrl={`http://localhost:3000/uploads/${user?.user?.resume}`}
+          resumeUrl={`${import.meta.env.VITE_BACKEND_BASE_URL}/uploads/${
+            user?.user?.resume
+          }`}
           onClose={() => setIsResumeModalOpen(false)}
         />
       )}

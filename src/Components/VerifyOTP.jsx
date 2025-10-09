@@ -58,15 +58,17 @@ const VerifyOTP = () => {
     }
 
     try {
-      const response = await fetch("http://localhost:3000/verify-otp", {
-
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email, otp }),
-      });
-console.log({response})
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_BASE_URL}/verify-otp`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ email, otp }),
+        }
+      );
+      console.log({ response });
       const data = await response.json();
 
       if (response.ok) {
@@ -83,11 +85,14 @@ console.log({response})
 
   const handleResendOtp = async () => {
     try {
-      const response = await fetch("http://localhost:3000/send-otp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_BASE_URL}/send-otp`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email }),
+        }
+      );
 
       const data = await response.json();
       if (response.ok) {
@@ -107,7 +112,9 @@ console.log({response})
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100">
       <div className="w-full max-w-md bg-white p-8 rounded shadow-lg">
-        <h2 className="text-2xl font-bold text-center mb-4 text-gray-800">Verify OTP</h2>
+        <h2 className="text-2xl font-bold text-center mb-4 text-gray-800">
+          Verify OTP
+        </h2>
         <p className="text-sm text-gray-500 text-center mb-2">
           An OTP has been sent to <strong>{email}</strong>
         </p>

@@ -83,18 +83,21 @@ const TestModal = ({
     setIsSubmitting(true);
 
     try {
-      const response = await fetch("http://localhost:3000/evaluate-test", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          jobId: id,
-          userId: userEmail,
-          answers: userAnswers,
-          questions: testQuestions,
-        }),
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_BASE_URL}/evaluate-test`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            jobId: id,
+            userId: userEmail,
+            answers: userAnswers,
+            questions: testQuestions,
+          }),
+        }
+      );
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -211,10 +214,13 @@ const TestModal = ({
 
         try {
           setIsApplying(true);
-          const res = await fetch("http://localhost:3000/apply-job", {
-            method: "POST",
-            body: formData,
-          });
+          const res = await fetch(
+            `${import.meta.env.VITE_BACKEND_BASE_URL}/apply-job`,
+            {
+              method: "POST",
+              body: formData,
+            }
+          );
 
           if (!res.ok) {
             try {

@@ -5,8 +5,6 @@ import React, { useState } from "react";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
 
-
-
 const UpdateJob = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -29,30 +27,31 @@ const UpdateJob = () => {
   const [selectedOption, setSelectedOption] = useState(null);
   const {
     register,
-    handleSubmit, reset,
+    handleSubmit,
+    reset,
     formState: { errors },
   } = useForm();
 
   const onSubmit = (data) => {
     // Validation for required fields
     if (
-      !data.jobTitle || 
-      !data.description || 
-      !data.jobLocation || 
-      !data.companyName || 
-      !data.minPrice || 
-      !data.maxPrice || 
-      !data.salaryType || 
-      !data.experienceLevel || 
+      !data.jobTitle ||
+      !data.description ||
+      !data.jobLocation ||
+      !data.companyName ||
+      !data.minPrice ||
+      !data.maxPrice ||
+      !data.salaryType ||
+      !data.experienceLevel ||
       !data.postingDate
     ) {
       Swal.fire("Error", "Please fill all the fields", "error");
       return;
     }
-    
+
     data.skills = selectedOption; // Add selected skills
-    
-    fetch(`http://localhost:3000/update-job/${id}`, {
+
+    fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/update-job/${id}`, {
       method: "PATCH",
       headers: { "content-type": "application/json" },
       body: JSON.stringify(data),
@@ -61,14 +60,13 @@ const UpdateJob = () => {
       .then((result) => {
         if (result.acknowledged === true) {
           Swal.fire("Success", "Job Updated Successfully!", "success");
-          navigate('/recruiter-dashboard');
+          navigate("/recruiter-dashboard");
         }
         reset();
         setSelectedOption(null);
         setLogoUrl("");
       });
   };
-  
 
   const options = [
     { value: "JavaScript", label: "JavaScript" },
@@ -236,7 +234,7 @@ const UpdateJob = () => {
           <div className="w-full ">
             <label className="block mb-2 text-lg">Job Description</label>
             <textarea
-            defaultValue={description}
+              defaultValue={description}
               className="w-full pl-3 py-1.5 focus:outline-none placeholder:text-gray-700"
               rows={6}
               placeholder="Job Description"

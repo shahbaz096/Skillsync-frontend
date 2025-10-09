@@ -19,7 +19,7 @@ const JobDetails = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    fetch(`http://localhost:3000/all-jobs/${id}`)
+    fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/all-jobs/${id}`)
       .then((res) => {
         if (!res.ok) {
           throw new Error("Failed to fetch job details.");
@@ -40,18 +40,21 @@ const JobDetails = () => {
   const generateTest = async () => {
     setIsGeneratingTest(true);
     try {
-      const response = await fetch("http://localhost:3000/generate-test", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          jobId: id,
-          jobTitle: job.jobTitle,
-          jobDescription: job.description,
-          skills: job.skills,
-        }),
-      });
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_BASE_URL}/generate-test`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            jobId: id,
+            jobTitle: job.jobTitle,
+            jobDescription: job.description,
+            skills: job.skills,
+          }),
+        }
+      );
 
       if (!response.ok) {
         throw new Error("Failed to generate test");

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import ApplicantsModal from '../Components/ApplicantsModal'; // Adjust the path if needed
+import ApplicantsModal from "../Components/ApplicantsModal"; // Adjust the path if needed
 
 const MyJobs = () => {
   const [jobs, setJobs] = useState([]);
@@ -18,7 +18,7 @@ const MyJobs = () => {
     const userEmail = user?.state?.user?.email;
     setIsLoading(true);
 
-    fetch(`http://localhost:3000/MyJobs/${userEmail}`)
+    fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/MyJobs/${userEmail}`)
       .then((res) => {
         if (!res.ok) {
           throw new Error("Failed to fetch jobs");
@@ -37,9 +37,10 @@ const MyJobs = () => {
   }, [searchtext]);
 
   // Search function to filter jobs
-  const filteredJobs = jobs.filter(job =>
-    job.jobTitle.toLowerCase().includes(searchtext.toLowerCase()) ||
-    job.companyName.toLowerCase().includes(searchtext.toLowerCase())
+  const filteredJobs = jobs.filter(
+    (job) =>
+      job.jobTitle.toLowerCase().includes(searchtext.toLowerCase()) ||
+      job.companyName.toLowerCase().includes(searchtext.toLowerCase())
   );
 
   // Pagination logic
@@ -61,9 +62,9 @@ const MyJobs = () => {
 
   // Fetch applicants for a job
   const fetchApplicants = (jobId) => {
-    console.log(fetchApplicants)
-    fetch(`http://localhost:3000/applications/${jobId}`)
-    .then((res) => {
+    console.log(fetchApplicants);
+    fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/applications/${jobId}`)
+      .then((res) => {
         if (!res.ok) {
           throw new Error("Failed to fetch applicants.");
         }
@@ -83,8 +84,8 @@ const MyJobs = () => {
   // Handle delete job
   const handleDelete = (jobId) => {
     if (window.confirm("Are you sure you want to delete this job?")) {
-      fetch(`http://localhost:3000/job/${jobId}`, {
-        method: 'DELETE',
+      fetch(`${import.meta.env.VITE_BACKEND_BASE_URL}/job/${jobId}`, {
+        method: "DELETE",
       })
         .then((res) => {
           if (!res.ok) {
@@ -117,9 +118,7 @@ const MyJobs = () => {
             placeholder="Search jobs..."
             className="py-2 px-4 border border-gray-300 rounded-lg focus:outline-none focus:ring focus:ring-blue-200 w-2/3"
           />
-          <button
-            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition"
-          >
+          <button className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">
             Search
           </button>
         </div>
@@ -145,7 +144,10 @@ const MyJobs = () => {
               </thead>
               <tbody>
                 {currentJobs.map((job, index) => (
-                  <tr key={job._id} className="border-b hover:bg-gray-100 transition">
+                  <tr
+                    key={job._id}
+                    className="border-b hover:bg-gray-100 transition"
+                  >
                     <td className="py-2 px-4">{index + 1}</td>
                     <td className="py-2 px-4">{job.jobTitle}</td>
                     <td className="py-2 px-4">{job.companyName}</td>
@@ -201,10 +203,7 @@ const MyJobs = () => {
 
       {/* Show Applicants Modal */}
       {isModalOpen && (
-        <ApplicantsModal
-          applicants={applicants}
-          closeModal={closeModal}
-        />
+        <ApplicantsModal applicants={applicants} closeModal={closeModal} />
       )}
     </div>
   );

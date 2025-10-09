@@ -9,14 +9,16 @@ const EmployeeDashboard = () => {
     try {
       const user = JSON.parse(localStorage.getItem("user"));
       const userEmail = user?.state?.user?.email;
-      const Authanticated = user?.state?.isAuthanticated
+      const Authanticated = user?.state?.isAuthanticated;
       if (!Authanticated) {
         setError("User not logged in.");
         setLoading(false);
         return;
       }
 
-      const response = await fetch(`http://localhost:3000/my-applications/${userEmail}`);
+      const response = await fetch(
+        `${import.meta.env.VITE_BACKEND_BASE_URL}/my-applications/${userEmail}`
+      );
       const data = await response.json();
 
       if (response.ok) {
@@ -52,19 +54,35 @@ const EmployeeDashboard = () => {
         <table className="min-w-full bg-white shadow rounded-lg">
           <thead>
             <tr className="bg-gray-200">
-              <th className="py-3 px-4 text-left text-gray-600 font-medium">Job Title</th>
-              <th className="py-3 px-4 text-left text-gray-600 font-medium">Company</th>
-              <th className="py-3 px-4 text-left text-gray-600 font-medium">Posted By</th>
-              <th className="py-3 px-4 text-left text-gray-600 font-medium">Applied At</th>
+              <th className="py-3 px-4 text-left text-gray-600 font-medium">
+                Job Title
+              </th>
+              <th className="py-3 px-4 text-left text-gray-600 font-medium">
+                Company
+              </th>
+              <th className="py-3 px-4 text-left text-gray-600 font-medium">
+                Posted By
+              </th>
+              <th className="py-3 px-4 text-left text-gray-600 font-medium">
+                Applied At
+              </th>
             </tr>
           </thead>
           <tbody>
             {appliedJobs.map((application) => (
               <tr key={application._id} className="border-b">
-                <td className="py-3 px-4">{application.jobDetails?.title || "N/A"}</td>
-                <td className="py-3 px-4">{application.jobDetails?.company || "N/A"}</td>
-                <td className="py-3 px-4">{application.jobDetails?.postedBy || "N/A"}</td>
-                <td className="py-3 px-4">{new Date(application.appliedAt).toLocaleDateString()}</td>
+                <td className="py-3 px-4">
+                  {application.jobDetails?.title || "N/A"}
+                </td>
+                <td className="py-3 px-4">
+                  {application.jobDetails?.company || "N/A"}
+                </td>
+                <td className="py-3 px-4">
+                  {application.jobDetails?.postedBy || "N/A"}
+                </td>
+                <td className="py-3 px-4">
+                  {new Date(application.appliedAt).toLocaleDateString()}
+                </td>
               </tr>
             ))}
           </tbody>
